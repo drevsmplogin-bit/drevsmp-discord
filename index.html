@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DrevSMP Discord - Weiterleitung</title>
+    <title>DrevSMP Discord</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -14,71 +15,373 @@
         body {
             width: 100%;
             height: 100vh;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            background-attachment: fixed;
             display: flex;
             justify-content: center;
             align-items: center;
-            font-family: 'Arial', sans-serif;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+        }
+
+        /* Animated background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(102, 126, 234, 0.4) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(240, 147, 251, 0.4) 0%, transparent 50%);
+            animation: gradientShift 8s ease infinite;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% {
+                background: 
+                    radial-gradient(circle at 20% 50%, rgba(102, 126, 234, 0.4) 0%, transparent 50%),
+                    radial-gradient(circle at 80% 80%, rgba(240, 147, 251, 0.4) 0%, transparent 50%);
+            }
+            50% {
+                background: 
+                    radial-gradient(circle at 80% 20%, rgba(102, 126, 234, 0.4) 0%, transparent 50%),
+                    radial-gradient(circle at 20% 80%, rgba(240, 147, 251, 0.4) 0%, transparent 50%);
+            }
         }
 
         .container {
             text-align: center;
             color: white;
+            z-index: 10;
+            animation: fadeIn 0.6s ease;
         }
 
-        .loader {
-            border: 8px solid rgba(255, 255, 255, 0.3);
-            border-radius: 50%;
-            border-top: 8px solid white;
-            width: 80px;
-            height: 80px;
-            animation: spin 1s linear infinite;
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Discord Logo Animation */
+        .discord-icon {
+            width: 120px;
+            height: 120px;
             margin: 0 auto 30px;
+            animation: bounce 2s infinite;
+            filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.3));
         }
 
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
         }
 
         h1 {
-            font-size: 32px;
-            margin-bottom: 10px;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            letter-spacing: -1px;
         }
 
-        p {
-            font-size: 18px;
-            opacity: 0.9;
-            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        .subtitle {
+            font-size: 20px;
+            font-weight: 300;
+            margin-bottom: 40px;
+            opacity: 0.95;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
         }
 
-        .discord-logo {
-            width: 60px;
-            height: 60px;
-            margin: 30px auto 20px;
+        /* Loading Animation */
+        .loading-container {
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
         }
 
-        .redirect-message {
-            margin-top: 20px;
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: white;
+            animation: pulse 1.4s infinite;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .dot:nth-child(1) {
+            animation-delay: 0s;
+        }
+
+        .dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.5;
+            }
+            50% {
+                transform: scale(1.3);
+                opacity: 1;
+            }
+        }
+
+        /* Button Styles */
+        .button-container {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            font-family: 'Poppins', sans-serif;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-join {
+            background: linear-gradient(135deg, #5865F2 0%, #4752C4 100%);
+            color: white;
+        }
+
+        .btn-join:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(88, 101, 242, 0.4);
+            background: linear-gradient(135deg, #4752C4 0%, #3A41A0 100%);
+        }
+
+        .btn-join:active {
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid white;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(255, 255, 255, 0.2);
+        }
+
+        /* Info Box */
+        .info-box {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 40px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            animation: slideUp 0.8s ease 0.3s both;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .info-box p {
             font-size: 14px;
-            opacity: 0.8;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .info-box strong {
+            color: #ffd700;
+        }
+
+        /* Floating elements */
+        .float-element {
+            position: fixed;
+            opacity: 0.1;
+            pointer-events: none;
+            font-size: 80px;
+        }
+
+        .float-1 {
+            top: 10%;
+            right: 5%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .float-2 {
+            bottom: 10%;
+            left: 5%;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-30px);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 36px;
+            }
+
+            .subtitle {
+                font-size: 16px;
+            }
+
+            .discord-icon {
+                width: 90px;
+                height: 90px;
+            }
+
+            .btn {
+                padding: 12px 30px;
+                font-size: 14px;
+            }
+
+            .button-container {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+
+        /* Progress bar */
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 2px;
+            margin-top: 30px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #5865F2, #4752C4, #5865F2);
+            background-size: 200% 100%;
+            animation: progress 2s ease infinite;
+            border-radius: 2px;
+        }
+
+        @keyframes progress {
+            0% {
+                background-position: 0% 0%;
+            }
+            100% {
+                background-position: 200% 0%;
+            }
         }
     </style>
 </head>
 <body>
+    <div class="animated-bg"></div>
+    <div class="float-element float-1">🎮</div>
+    <div class="float-element float-2">🎯</div>
+
     <div class="container">
-        <div class="loader"></div>
-        <h1>🎮 DrevSMP Discord</h1>
-        <p>Weiterleitung wird durchgeführt...</p>
-        <p class="redirect-message">Falls die Seite nicht automatisch weitergeleitet wird, <a href="https://discord.gg/gJ3k8dDhNm" style="color: white; text-decoration: underline;">klicke hier</a>.</p>
+        <!-- Discord Icon -->
+        <svg class="discord-icon" viewBox="0 0 127 96" xmlns="http://www.w3.org/2000/svg">
+            <path fill="white" d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A99.9,99.9,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0A105.89,105.89,0,0,0,19.39,8.09C2.79,32.65,7.86,56.35,21.24,67.52a105.48,105.48,0,0,0,32.383,5.25,52.396,52.396,0,0,0,5.861-6.025A48.412,48.412,0,0,1,36.412,78.38a48.541,48.541,0,0,0,8.456,6.9A105.122,105.122,0,0,0,63.5,85.2a105.073,105.073,0,0,0,18.655-2.355,48.489,48.489,0,0,0,8.5-6.783,52.524,52.524,0,0,0,5.861,6.025,105.526,105.526,0,0,0,32.382-5.286c13.26-11.3,18.38-34.75,5.271-58.165ZM42.45,67.592c-5.571,0-10.106-5.694-10.106-12.712s4.505-12.711,10.106-12.711c5.571,0,10.235,5.7,10.106,12.711C52.551,61.9,48.016,67.592,42.45,67.592Zm42.8,0c-5.571,0-10.106-5.694-10.106-12.712s4.506-12.711,10.106-12.711c5.571,0,10.235,5.7,10.106,12.711C95.351,61.9,90.816,67.592,85.25,67.592Z"/>
+        </svg>
+
+        <!-- Main Title -->
+        <h1>🎮 DrevSMP</h1>
+        <p class="subtitle">Tritt unserem Discord Server bei!</p>
+
+        <!-- Loading Animation -->
+        <div class="loading-container">
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="button-container">
+            <a href="https://discord.gg/gJ3k8dDhNm" class="btn btn-join">
+                ✨ Zum Discord Server
+            </a>
+            <button class="btn btn-secondary" onclick="skipRedirect()">
+                ⏭️ Überspringen
+            </button>
+        </div>
+
+        <!-- Info Box -->
+        <div class="info-box">
+            <p>
+                <strong>⚡ Automatische Weiterleitung</strong><br>
+                Du wirst in Kürze zum Discord Server weitergeleitet. 
+                Wenn nicht, klick einfach auf den Button oben!
+            </p>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-bar">
+            <div class="progress-fill"></div>
+        </div>
     </div>
 
     <script>
-        // Redirect nach 2 Sekunden
-        setTimeout(function() {
+        // Redirect nach 3 Sekunden
+        let redirectTimeout = setTimeout(function() {
             window.location.href = "https://discord.gg/gJ3k8dDhNm";
-        }, 2000);
+        }, 3000);
+
+        // Skip Button - sofort weiterleiten
+        function skipRedirect() {
+            clearTimeout(redirectTimeout);
+            window.location.href = "https://discord.gg/gJ3k8dDhNm";
+        }
+
+        // Alternative: Bei Seite verlassen
+        window.addEventListener('beforeunload', function() {
+            clearTimeout(redirectTimeout);
+        });
     </script>
 </body>
 </html>
